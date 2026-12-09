@@ -7,6 +7,10 @@ Required:
 Optional:
     - charset
     - collation
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -14,6 +18,11 @@ EOT
     server_id = string
     charset   = optional(string)
     collation = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
