@@ -32,6 +32,14 @@ EOT
     ])
     error_message = "all of: must be between 1 and 63 characters; must begin with a letter, `-` or `_`; must only contain numbers, characters and `-`, `_`"
   }
-  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.postgresql_flexible_server_databases : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.server_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
